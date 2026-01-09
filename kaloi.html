@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Orchard Enigma | A Secret Fruit Society</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0a290a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            background-image: radial-gradient(#1b5e20 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .secret-header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid #388e3c;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #81c784;
+        }
+
+        .logo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #c8e6c9;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #a5d6a7;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(10, 41, 10, 0.9), rgba(27, 94, 32, 0.7)), url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+            border: 1px solid #2e7d32;
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #f1f8e9;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #dcedc8;
+        }
+
+        .cta-button {
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #2e7d32;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Puzzle Section */
+        .puzzle-section {
+            background-color: rgba(27, 94, 32, 0.2);
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px dashed #4caf50;
+            margin-bottom: 3rem;
+        }
+
+        .puzzle-section h2 {
+            color: #a5d6a7;
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .puzzle-question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #c8e6c9;
+            font-weight: bold;
+        }
+
+        .puzzle-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto 1rem;
+        }
+
+        .puzzle-input input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #388e3c;
+            background-color: #1b5e20;
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .puzzle-button {
+            padding: 12px 25px;
+            background-color: #ff9800;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .puzzle-button:hover {
+            background-color: #ffb74d;
+        }
+
+        .hint {
+            color: #ffcc80;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        .hidden {
+            display: none;
+        }
+
+        /* Catalog */
+        .catalog {
+            margin-bottom: 3rem;
+        }
+
+        .catalog h2, .order-form h2 {
+            font-family: 'Cinzel', serif;
+            color: #a5d6a7;
+            border-bottom: 1px solid #388e3c;
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: rgba(40, 40, 40, 0.8);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #4caf50;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #81c784;
+        }
+
+        .product-img {
+            height: 150px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-card h3 {
+            color: #c8e6c9;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            font-size: 0.9rem;
+            color: #bdbdbd;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #ffb74d;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Order Form */
+        .order-form {
+            background-color: rgba(30, 30, 30, 0.9);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid #388e3c;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a5d6a7;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #2e2e2e;
+            border: 1px solid #4caf50;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Payment Methods */
+        .payment-section {
+            background-color: rgba(27, 94, 32, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .payment-section h3 {
+            color: #ffcc80;
+            margin-bottom: 1rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 1rem;
+        }
+
+        .method {
+            background-color: rgba(50, 50, 50, 0.8);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .method h4 {
+            color: #c8e6c9;
+            margin-bottom: 10px;
+        }
+
+        .method p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #1b5e20, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .submit-order-btn:hover {
+            background: linear-gradient(to right, #2e7d32, #388e3c);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .disclaimer {
+            margin-top: 2rem;
+            padding: 15px;
+            background-color: rgba(255, 152, 0, 0.1);
+            border-radius: 5px;
+            color: #ffcc80;
+            font-size: 0.9rem;
+            border-left: 4px solid #ff9800;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid #388e3c;
+            color: #81c784;
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            margin-top: 1rem;
+            color: #ffcc80;
+            font-size: 0.8rem;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #4caf50;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            .puzzle-input {
+                flex-direction: column;
+            }
+            .puzzle-input input, .puzzle-button {
+                width: 100%;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            max-width: 400px;
+        }
+
+        .success {
+            background: #1b5e20;
+            color: white;
+            border-left: 5px solid #4caf50;
+        }
+
+        .error {
+            background: #c62828;
+            color: white;
+            border-left: 5px solid #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="secret-header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>The Orchard Enigma</h1>
+            </div>
+            <p class="tagline">A Society for Discerning Palates</p>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Beyond the Common Fruit Bowl</h2>
+                <p>We deal in nature's most exquisite treasures. Access is granted only to those who prove their genuine interest.</p>
+                <button id="initiateBtn" class="cta-button"><i class="fas fa-key"></i> Seek Initiation</button>
+            </div>
+        </section>
+
+        <!-- Puzzle Section -->
+        <section id="puzzleSection" class="puzzle-section hidden">
+            <h2><i class="fas fa-lock"></i> The First Challenge</h2>
+            <p class="puzzle-question">I am a fruit, a color, and a name. Monkeys love me. What am I?</p>
+            <div class="puzzle-input">
+                <input type="text" id="riddleAnswer" placeholder="Your answer...">
+                <button id="submitRiddle" class="puzzle-button">Submit</button>
+            </div>
+            <p class="hint"><i class="fas fa-lightbulb"></i> Hint: The answer is in our catalog below.</p>
+        </section>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="hidden">
+            <section class="catalog fade-in">
+                <h2><i class="fas fa-seedling"></i> Our Exclusive Catalog</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img" style="background-color: #ffa726;">
+                            <i class="fas fa-lemon"></i>
+                        </div>
+                        <h3>Solaris Orange</h3>
+                        <p>Sun-ripened, bursting with vibrant sweetness. Per kg.</p>
+                        <p class="price">KSh 250</p>
+                        <button class="cta-button add-to-cart" data-product="Solaris Orange" data-price="250">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background-color: #ffd54f;">
+                            <i class="fas fa-banana"></i>
+                        </div>
+                        <h3>Crescent Banana</h3>
+                        <p>Perfectly textured, creamy and rich. Per bunch.</p>
+                        <p class="price">KSh 180</p>
+                        <button class="cta-button add-to-cart" data-product="Crescent Banana" data-price="180">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background-color: #8d6e63;">
+                            <i class="fas fa-cookie-bite"></i>
+                        </div>
+                        <h3>Banana & Oat Delights</h3>
+                        <p>Chewy, wholesome cookies made with our Crescent Bananas. Pack of 6.</p>
+                        <p class="price">KSh 350</p>
+                        <button class="cta-button add-to-cart" data-product="Banana & Oat Delights" data-price="350">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background-color: #e57373;">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3>Ruby Apple</h3>
+                        <p>Crisp, juicy, with a hint of tartness. Premium selection. Per kg.</p>
+                        <p class="price">KSh 320</p>
+                        <button class="cta-button add-to-cart" data-product="Ruby Apple" data-price="320">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section class="order-form fade-in" id="cartSection">
+                <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+                <div id="cartItems"></div>
+                <div id="cartTotal" style="text-align: right; margin: 20px 0; font-size: 1.2rem;"></div>
+
+                <h2><i class="fas fa-shopping-basket"></i> Place Your Order</h2>
+                <p>All deliveries are discreet and scheduled. Provide your details below.</p>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user-secret"></i> Code Name / Alias *</label>
+                        <input type="text" id="name" required placeholder="e.g., The Pineapple Baron">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Secure Contact Number *</label>
+                        <input type="tel" id="phone" required placeholder="07XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address (Optional)</label>
+                        <input type="email" id="email" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Delivery Area *</label>
+                        <select id="location" required>
+                            <option value="">-- Select Area --</option>
+                            <option value="nairobi">Nairobi CBD</option>
+                            <option value="westlands">Westlands</option>
+                            <option value="kilimani">Kilimani</option>
+                            <option value="karen">Karen</option>
+                            <option value="other">Other (Specify in notes)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> Special Instructions (Address, etc.)</label>
+                        <textarea id="notes" rows="3" placeholder="e.g., Full address, gate color, landmarks..."></textarea>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-section">
+                        <h3><i class="fas fa-coins"></i> Secure Payment Channels</h3>
+                        <p>Complete your transaction via one of our secure channels. <strong>Include your alias as the reference.</strong></p>
+                        <div class="payment-methods">
+                            <div class="method">
+                                <h4><i class="fas fa-mobile-alt"></i> M-Pesa via Till</h4>
+                                <p><strong>Till Number:</strong> 987654</p>
+                                <p><small>Go to Lipa na M-Pesa > Buy Goods.</small></p>
+                            </div>
+                            <div class="method">
+                                <h4><i class="fas fa-store"></i> Pochi la Biashara</h4>
+                                <p><strong>Business Name:</strong> ORCHARD ENIGMA LTD</p>
+                                <p><small>Use your registered number.</small></p>
+                            </div>
+                            <div class="method">
+                                <h4><i class="fas fa-receipt"></i> PayBill</h4>
+                                <p><strong>Business No:</strong> 987654</p>
+                                <p><strong>Account Number:</strong> Your Alias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="paymentProof"><i class="fas fa-receipt"></i> Payment Proof (Optional)</label>
+                            <input type="file" id="paymentProof" accept="image/*,.pdf">
+                            <small style="color: #bdbdbd;">Upload screenshot of payment confirmation</small>
+                        </div>
+                    </div>
+
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+                    <button type="submit" class="submit-order-btn" id="submitOrderBtn">
+                        <i class="fas fa-paper-plane"></i> Dispatch Order Request
+                    </button>
+                </form>
+                <p class="disclaimer">
+                    <i class="fas fa-exclamation-circle"></i> 
+                    You will receive an encrypted SMS to confirm your order and arrange delivery timing after payment verification.
+                    Delivery within 24-48 hours in Nairobi.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>The Orchard Enigma &copy; <span id="currentYear"></span>. For true fruit connoisseurs.</p>
+            <p class="footer-note">
+                <i class="fas fa-shield-alt"></i> 
+                This is a fictional, conceptual website for a legitimate fruit business. 
+                All transactions are simulated for demonstration purposes.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ===== JAVASCRIPT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Cart state
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Elements
+            const initiateBtn = document.getElementById('initiateBtn');
+            const puzzleSection = document.getElementById('puzzleSection');
+            const mainContent = document.getElementById('mainContent');
+            const submitRiddleBtn = document.getElementById('submitRiddle');
+            const riddleAnswerInput = document.getElementById('riddleAnswer');
+            const orderForm = document.getElementById('orderForm');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalContainer = document.getElementById('cartTotal');
+            const submitOrderBtn = document.getElementById('submitOrderBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            
+            // Initialize cart display
+            updateCartDisplay();
+            
+            // Show puzzle section
+            initiateBtn.addEventListener('click', function() {
+                this.style.display = 'none';
+                puzzleSection.classList.remove('hidden');
+                puzzleSection.style.animation = 'fadeIn 0.8s ease-out';
+            });
+            
+            // Check riddle answer
+            submitRiddleBtn.addEventListener('click', function() {
+                const userAnswer = riddleAnswerInput.value.trim().toLowerCase();
+                const correctAnswers = ['banana', 'a banana', 'bananas'];
+                
+                if (correctAnswers.includes(userAnswer)) {
+                    // Correct answer
+                    puzzleSection.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <h2><i class="fas fa-check-circle" style="color:#4caf50; font-size: 3rem; margin-bottom: 1rem;"></i></h2>
+                            <h3 style="color: #c8e6c9; margin-bottom: 1rem;">Access Granted</h3>
+                            <p class="puzzle-question">Welcome to the society. The gates are now open.</p>
+                            <p><i class="fas fa-leaf" style="color: #81c784;"></i> Explore our exclusive offerings below.</p>
+                        </div>
+                    `;
+                    
+                    setTimeout(() => {
+                        puzzleSection.classList.add('hidden');
+                        mainContent.classList.remove('hidden');
+                        document.querySelector('.catalog').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 1500);
+                } else {
+                    riddleAnswerInput.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        riddleAnswerInput.style.animation = '';
+                    }, 500);
+                    
+                    showNotification('Incorrect answer. Hint: Look at the second item in the catalog.', 'error');
+                    riddleAnswerInput.focus();
+                    riddleAnswerInput.select();
+                }
+            });
+            
+            // Enter key for riddle
+            riddleAnswerInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitRiddleBtn.click();
+                }
+            });
+            
+            // Add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.dataset.product;
+                    const price = parseInt(this.dataset.price);
+                    
+                    // Check if item already in cart
+                    const existingItem = cart.find(item => item.name === product);
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            name: product,
+                            price: price,
+                            quantity: 1
+                        });
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    // Update display
+                    updateCartDisplay();
+                    
+                    showNotification(`${product} added to cart!`, 'success');
+                });
+            });
+            
+            // Update cart display
+            function updateCartDisplay() {
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p>Your cart is empty. Add some fruits!</p>';
+                    cartTotalContainer.innerHTML = '';
+                    return;
+                }
+                
+                let html = '<div class="cart-items">';
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    html += `
+                        <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #388e3c;">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small>KSh ${item.price} × ${item.quantity}</small>
+                            </div>
+                            <div>
+                                <span style="font-weight: bold;">KSh ${itemTotal}</span>
+                                <button onclick="updateQuantity(${index}, -1)" style="margin-left: 10px; background: #c62828; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">-</button>
+                                <button onclick="updateQuantity(${index}, 1)" style="margin-left: 5px; background: #2e7d32; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">+</button>
+                                <button onclick="removeFromCart(${index})" style="margin-left: 5px; background: transparent; color: #ff5252; border: none; cursor: pointer;"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                cartItemsContainer.innerHTML = html;
+                cartTotalContainer.innerHTML = `<h3>Total: KSh ${total}</h3>`;
+            }
+            
+            // Global functions for cart operations
+            window.updateQuantity = function(index, change) {
+                cart[index].quantity += change;
+                
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+            };
+            
+            window.removeFromCart = function(index) {
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+                showNotification('Item removed from cart', 'success');
+            };
+            
+            // Handle order form submission
+            orderForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                if (cart.length === 0) {
+                    showNotification('Your cart is empty! Add items before ordering.', 'error');
+                    return;
+                }
+                
+                // Get form values
+                const orderData = {
+                    alias: document.getElementById('name').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    location: document.getElementById('location').value,
+                    notes: document.getElementById('notes').value.trim(),
+                    cart: cart,
+                    total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    orderId: 'ORD-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
+                    date: new Date().toISOString()
+                };
+                
+                // Validate
+                if (!orderData.alias || !orderData.phone || !orderData.location) {
+                    showNotification('Please fill in all required fields (Alias, Phone, and Location).', 'error');
+                    return;
+                }
+                
+                // Show loading
+                submitOrderBtn.disabled = true;
+                loadingSpinner.classList.remove('hidden');
+                
+                try {
+                    // Simulate API call to backend
+                    await simulateOrderSubmission(orderData);
+                    
+                    // Clear cart
+                    cart = [];
+                    localStorage.removeItem('cart');
+                    updateCartDisplay();
+                    
+                    // Reset form
+                    orderForm.reset();
+                    
+                    // Show success
+                    showOrderConfirmation(orderData);
+                    
+                } catch (error) {
+                    showNotification('Order submission failed. Please try again.', 'error');
+                } finally {
+                    submitOrderBtn.disabled = false;
+                    loadingSpinner.classList.add('hidden');
+                }
+            });
+            
+            // Simulate order submission (replace with real API call)
+            async function simulateOrderSubmission(orderData) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        // In a real app, this would be:
+                        // fetch('/api/orders', {
+                        //     method: 'POST',
+                        //     headers: { 'Content-Type': 'application/json' },
+                        //     body: JSON.stringify(orderData)
+                        // })
+                        
+                        // For demo, simulate success
+                        console.log('Order submitted:', orderData);
+                        resolve({ success: true, orderId: orderData.orderId });
+                    }, 1500);
+                });
+            }
+            
+            // Show order confirmation
+            function showOrderConfirmation(orderData) {
+                const orderSummary = `
+                    🎉 ORDER CONFIRMED! 🎉
+                    
+                    Order ID: ${orderData.orderId}
+                    Alias: ${orderData.alias}
+                    Contact: ${orderData.phone}
+                    Total: KSh ${orderData.total}
+                    
+                    📦 ORDER DETAILS:
+                    ${orderData.cart.map(item => `${item.name} × ${item.quantity} = KSh ${item.price * item.quantity}`).join('\n')}
+                    
+                    💰 PAYMENT INSTRUCTIONS:
+                    1. M-Pesa Till: 987654 (Reference: "${orderData.alias}")
+                    2. Pochi la Biashara: ORCHARD ENIGMA LTD
+                    3. PayBill: 987654 (Account: "${orderData.alias}")
+                    
+                    📞 You'll receive SMS confirmation shortly.
+                    🚚 Delivery in 24-48 hours.
+                    
+                    Thank you for choosing The Orchard Enigma!
+                `;
+                
+                // Show in notification
+                showNotification('Order submitted successfully! Check details below.', 'success');
+                
+                // Show detailed alert
+                setTimeout(() => {
+                    alert(orderSummary);
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 500);
+            }
+            
+            // Notification function
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100px)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
